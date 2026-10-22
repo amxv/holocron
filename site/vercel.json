@@ -4,6 +4,7 @@
   "installCommand": "bunx bun@1.4.0 install --frozen-lockfile",
   "buildCommand": "bunx bun@1.4.0 run build",
   "outputDirectory": "dist",
+  "git": { "deploymentEnabled": false },
   "functions": { "api/secrets.ts": { "maxDuration": 15 } },
   "headers": [
     {

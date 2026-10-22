@@ -1,0 +1,77 @@
+name: Docs
+
+# Filter before deployment; API and hosted install scripts ship with the site.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/**"
+      - "src/secret-relay.ts"
+      - "src/secret-shapes.ts"
+      - "src/pairing-code-relay.ts"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/**"
+      - "src/secret-relay.ts"
+      - "src/secret-shapes.ts"
+      - "src/pairing-code-relay.ts"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.0'
+      - name: Install site dependencies
+        run: bun install --frozen-lockfile
+      - name: Validate site deployment and API boundaries
+        run: node --test scripts/deployment.test.mjs
+      - name: Check Astro and serverless API
+        run: |
+          bun run check
+          bun run check:api
+      - name: Build and validate the site in CI
+        if: >-
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          github.ref == 'refs/heads/main'
+        run: |
+          bun run build
+          node scripts/validate-site.mjs
+      - name: Deploy production site and its serverless API
+        if: >-
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          github.ref == 'refs/heads/main'
+        # Vercel Root Directory is site/. Deploy from the repository root.
+        working-directory: .
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$VERCEL_TOKEN" && test -n "$VERCEL_ORG_ID" && test -n "$VERCEL_PROJECT_ID"
+          # Remote build preserves the Vercel function and response headers.
+          npx --yes vercel@latest deploy --prod --yes --non-interactive
