@@ -45,7 +45,7 @@ export async function installBundle(options: {
   const { prefix, bin, bundle, version, digest } = options;
   if (!canonical(prefix) || !canonical(bin) || !canonical(options.node) ||
       !/^\d+\.\d+\.\d+$/.test(version) || !/^[a-f0-9]{64}$/.test(digest)) throw new Error('Invalid installation paths or release identity');
-  if (process.version !== 'v24.21.0') throw new Error('Holocron requires Node 24.21.0');
+  if (process.version !== 'v24.22.1') throw new Error('Holocron requires Node 24.22.1');
   const node = await realpath(options.node);
   if (node !== await realpath(process.execPath)) throw new Error('Installer must pin its own verified Node executable');
   const manifest = JSON.parse(await readFile(join(bundle, 'package.json'), 'utf8'));

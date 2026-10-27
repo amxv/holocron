@@ -9,14 +9,14 @@ For daily setup, use [getting started](getting-started.md). The private context 
 
 ## One-command CLI installation
 
-For automated prerequisites and saved setup, use [Mac setup](secret-operations.md#mac-setup) or the [one receiver command](secret-requests.md#install-and-pair-with-one-command). The CLI-only installer below requires Node **24.21.0**, `curl`, `tar` and `mktemp`, as an unprivileged user. It downloads public `amxv/holocron` release metadata and assets anonymously. GitHub CLI (`gh`) is needed only for optional `--attestation` verification or maintainer release operations; there is intentionally no public npm package.
+For automated prerequisites and saved setup, use [Mac setup](secret-operations.md#mac-setup) or the [one receiver command](secret-requests.md#install-and-pair-with-one-command). The CLI-only installer below requires Node **24.22.1**, `curl`, `tar` and `mktemp`, as an unprivileged user. It downloads public `amxv/holocron` release metadata and assets anonymously. GitHub CLI (`gh`) is needed only for optional `--attestation` verification or maintainer release operations; there is intentionally no public npm package.
 
 ```sh
 set -eu
 hc_bootstrap=$(mktemp)
 curl -fsSL https://holocron.ashray.xyz/install.sh -o "$hc_bootstrap"
 sh "$hc_bootstrap" --help
-sh "$hc_bootstrap" --version 0.3.5 \
+sh "$hc_bootstrap" --version 0.3.6 \
   --prefix "$HOME/.local/share/holocron-cli" --bin-dir "$HOME/.local/bin"
 rm "$hc_bootstrap"
 ```
@@ -29,7 +29,7 @@ An optional `--attestation` requires GitHub CLI plus any authentication it needs
 
 ## Upgrades and install recovery
 
-Repeating identical bytes/version is a no-op. To upgrade, deliberately select a **newly published** version with `--version X.Y.Z`. Previous release directories stay available for running processes. A different bundle for an installed version is refused. Never replace `board-v0.1.0`, `holocron-v0.1.1`, `holocron-v0.2.0`, `holocron-v0.3.0`, `holocron-v0.3.1`, `holocron-v0.3.2`, `holocron-v0.3.3`, `holocron-v0.3.4` or any published release; publish 0.3.5 separately. Existing Mac setups must also [refresh their native helper and restart](secret-operations.md#upgrade-a-saved-mac-setup).
+Repeating identical bytes/version is a no-op. To upgrade, deliberately select a **newly published** version with `--version X.Y.Z`. Previous release directories stay available for running processes. A different bundle for an installed version is refused. Never replace `board-v0.1.0`, `holocron-v0.1.1`, `holocron-v0.2.0`, `holocron-v0.3.0`, `holocron-v0.3.1`, `holocron-v0.3.2`, `holocron-v0.3.3`, `holocron-v0.3.4`, `holocron-v0.3.5` or any published release; publish 0.3.6 separately. Existing Mac setups must also [refresh their native helper and restart](secret-operations.md#upgrade-a-saved-mac-setup).
 
 Reconnect the known tunnel deliberately when you want its next subprocess to use the new CLI. Installation alone never restarts a runtime. Concurrent installs are refused; inspect a stale `.install-lock` only after confirming no installer is running. An interrupted install can leave a lock or unreferenced release. Inspect only the dedicated prefix; there is no force-overwrite or destructive uninstall flag.
 
@@ -50,7 +50,7 @@ For [Raycast](raycast.md), record old preferences and clear its old hotkey befor
 
 ## Pack and install the Mac companion
 
-The public release installer is the normal route. For an explicitly provided source tarball, use Node **24.21.0** and Bun **1.4.0**. From a validated source checkout:
+The public release installer is the normal route. For an explicitly provided source tarball, use Node **24.22.1** and Bun **1.4.0**. From a validated source checkout:
 
 ```sh
 umask 077
@@ -59,9 +59,9 @@ SC_PRIVATE="$HOME/Library/Application Support/holocron-operator"
 mkdir "$SC_INSTALL" "$SC_PRIVATE"
 bun run ci:all
 HOLOCRON_TEST_REDIS_SERVER=/absolute/test/redis-server bun run check
-bun pm pack --ignore-scripts --filename "$SC_PRIVATE/amxv-holocron-0.3.5.tgz"
+bun pm pack --ignore-scripts --filename "$SC_PRIVATE/amxv-holocron-0.3.6.tgz"
 bun install --cwd "$SC_INSTALL" --production --ignore-scripts \
-  "$SC_PRIVATE/amxv-holocron-0.3.5.tgz"
+  "$SC_PRIVATE/amxv-holocron-0.3.6.tgz"
 ```
 
 Create the parent first if missing, and use fresh dedicated directories. Record the actual absolute Node and installed CLI paths. The artifact includes `dist`, canonical docs, native prompt source and the unmapped plugin scaffold, not tests, website/Raycast source, runtime state or credentials. The `@amxv/holocron` manifest stays `private: true` to prevent accidental npm publication; its GitHub release artifact is public. [Legacy bins](reference.md) remain supported.

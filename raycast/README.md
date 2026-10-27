@@ -6,7 +6,7 @@ The canonical [Raycast user guide](../docs/raycast.md) covers installation, hotk
 
 ## Develop
 
-Use Node **24.21.0** and Bun **1.4.0**. Install/link the Holocron CLI first. From this folder:
+Use Node **24.22.1** and Bun **1.4.0**. Install/link the Holocron CLI first. From this folder:
 
 ```sh
 bun install --frozen-lockfile

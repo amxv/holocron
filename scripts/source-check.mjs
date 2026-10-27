@@ -44,7 +44,7 @@ assert.equal(raycast.license, 'MIT'); // The extension is also available under t
 assert.equal(raycast.icon, 'icon.png');
 assert.deepEqual(raycast.commands.map(({ name }) => name), ['share-clipboard', 'share-finder-file', 'start-service', 'stop-service', 'service-status']);
 assert.equal(packageManifest.private, true);
-assert.equal(packageManifest.engines.node, '24.21.0');
+assert.equal(packageManifest.engines.node, '24.22.1');
 assert.equal(packageManifest.packageManager, 'bun@1.4.0');
 const lockfile = JSON.parse(await readFile('package-lock.json', 'utf8'));
 assert.deepEqual(lockfile.packages[''].bin, packageManifest.bin);

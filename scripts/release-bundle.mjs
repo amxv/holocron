@@ -7,7 +7,7 @@ import { verifyReleaseArchive } from './release-archive.mjs';
 const root = process.cwd();
 const output = resolve(process.argv[2] ?? 'tmp/gg/releases');
 const manifest = JSON.parse(await readFile('package.json', 'utf8'));
-if (process.version !== 'v24.21.0') throw new Error('Activate Node 24.21.0');
+if (process.version !== 'v24.22.1') throw new Error('Activate Node 24.22.1');
 const temporary = await mkdtemp(join(await realpath('/tmp'), 'holocron-release-'));
 try {
   const bundle = join(temporary, 'package'); await mkdir(bundle, { mode: 0o700 });

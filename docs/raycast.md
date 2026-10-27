@@ -9,7 +9,7 @@ Press a shortcut to share your copied Mac text once, or control your Holocron se
 
 ## Install the commands
 
-You need macOS, Raycast, Node **24.21.0** and Bun **1.4.0** for source tooling. [Install and link Holocron](getting-started.md#connect-your-mac-for-context) first. The extension uses `~/.local/bin/holocron` by default. Sharing commands never start a server or tunnel; the separate **Start Holocron Service** command does so only when you invoke it.
+You need macOS, Raycast, Node **24.22.1** and Bun **1.4.0** for source tooling. [Install and link Holocron](getting-started.md#connect-your-mac-for-context) first. The extension uses `~/.local/bin/holocron` by default. Sharing commands never start a server or tunnel; the separate **Start Holocron Service** command does so only when you invoke it.
 
 Clone the public monorepo, or use your existing checkout:
 

@@ -11,7 +11,7 @@ Actual provider/OAuth, intended Dots/plugin discovery, tunnel forwarding and vie
 
 ## Install
 
-Use the [verified CLI installer](getting-started.md#install-holocron) or [source-prefix route](operations.md#pack-and-install-the-mac-companion). Installed CLI processes require Node **24.21.0**; Bun **1.4.0** is source tooling only. Installation/config validation does not create a provider, account or connection.
+Use the [verified CLI installer](getting-started.md#install-holocron) or [source-prefix route](operations.md#pack-and-install-the-mac-companion). Installed CLI processes require Node **24.22.1**; Bun **1.4.0** is source tooling only. Installation/config validation does not create a provider, account or connection.
 
 ## Provider configuration boundary
 

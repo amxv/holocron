@@ -7,6 +7,12 @@ category: Reference
 
 This page highlights changes in the published Holocron CLI and its accompanying documentation. See [installation and upgrades](operations.md#upgrades-and-install-recovery) for supported upgrade paths and the [GitHub releases](https://github.com/amxv/holocron/releases) for release assets and checksums.
 
+## 0.3.6 — October 27, 2026
+
+**Updated the pinned Node.js runtime to 24.22.1.** The CLI, installer, site bootstrap, tests, Raycast integration and documentation now agree on the newer Node 24 patch. The public setup flow verifies the official Node.js SHA-256 hashes for supported macOS and Linux architectures. This release does not change saved configuration, pairing data or protocol behavior.
+
+Existing 0.3.5 installations may keep their old runtime until explicitly upgraded. To update, install the new release with `--version 0.3.6` and restart any actively running companion only when convenient. Previously published release artifacts remain unchanged.
+
 ## 0.3.5 — October 12, 2026
 
 **Fixed release installation on macOS and Linux.** The macOS release packager no longer adds AppleDouble (`._package`) metadata outside the allowed `package/` directory. Release builds now verify archive member paths and types before generating checksums or publishing artifacts. The installer continues to reject unsafe archives, rather than weakening its checks.

@@ -5,11 +5,11 @@ order: 13
 category: "Reference"
 ---
 
-Holocron is the product and canonical executable. The `@amxv/holocron` `0.3.5` npm manifest is marked private to prevent registry publication. Its production release is `holocron-v0.3.5`, asset `holocron-0.3.5.tgz`, in the public `amxv/holocron` repository. The independent helper is available as `holocron cloud` or `holocron-cloud`. Intentional compatibility aliases are `board`, `shared-clipboard`, `shared-clipboard-probe` and `shared-clipboard-cloud`.
+Holocron is the product and canonical executable. The `@amxv/holocron` `0.3.6` npm manifest is marked private to prevent registry publication. Its production release is `holocron-v0.3.6`, asset `holocron-0.3.6.tgz`, in the public `amxv/holocron` repository. The independent helper is available as `holocron cloud` or `holocron-cloud`. Intentional compatibility aliases are `board`, `shared-clipboard`, `shared-clipboard-probe` and `shared-clipboard-cloud`.
 
 ## Mac CLI
 
-Installed CLI processes require Node `24.21.0`; Bun `1.4.0` is source tooling only. For the primary private STDIO route, explicit local management uses `--local-config` with the strict private `{ "transport": "stdio", "stateDirectory": "/absolute/private/state" }` JSON. The alternative OAuth HTTP route uses `--config` with its separate operator JSON. Do not mix identities/state or config flags. With a dedicated install, use the recorded absolute `"$SC_NODE" "$SC_CLI"` invocation.
+Installed CLI processes require Node `24.22.1`; Bun `1.4.0` is source tooling only. For the primary private STDIO route, explicit local management uses `--local-config` with the strict private `{ "transport": "stdio", "stateDirectory": "/absolute/private/state" }` JSON. The alternative OAuth HTTP route uses `--config` with its separate operator JSON. Do not mix identities/state or config flags. With a dedicated install, use the recorded absolute `"$SC_NODE" "$SC_CLI"` invocation.
 
 For direct `dist/cli.js` invocation and historical `shared-clipboard` commands that open state, the working directory must not be the state directory or any ancestor of it. Use `cd "$SC_INSTALL"` with the installed package prefix separate from state, and set the same directory for tunnel/native supervision. The `holocron` wrapper anchors to installed code automatically. `check-config` validates configuration without opening state. See [setup](getting-started.md).
 
