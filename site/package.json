@@ -23,7 +23,7 @@
     "@types/node": "24.19.1",
     "astro": "7.3.5",
     "typescript": "5.9.3",
-    "zuedocs": "0.1.26"
+    "zuedocs": "0.1.30"
   },
   "dependencies": {
     "@upstash/redis": "1.39.0"
