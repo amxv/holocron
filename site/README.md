@@ -4,7 +4,7 @@ Static Astro with the published `zuedocs@0.1.26` shell: native navigation, table
 
 ## Develop and check
 
-Use Node 24 and Bun **1.4.0** from the full repository checkout:
+Use Node 26 and Bun **1.4.0** from the full repository checkout:
 
 ```sh
 bun install --cwd site --frozen-lockfile
@@ -33,7 +33,7 @@ Static content needs no credentials. No runtime directory is loaded. Keep privat
 | --- | --- |
 | Root Directory | `site` |
 | Include source files outside Root Directory | Enabled, for `../docs` and shared API source |
-| Framework / Node | Astro / 24.x |
+| Framework / Node | Astro / 26.x |
 | Install Command | `bunx bun@1.4.0 install --frozen-lockfile` |
 | Build Command | `bunx bun@1.4.0 run build` |
 | Output Directory | `dist` |
@@ -42,7 +42,7 @@ Static content needs no credentials. No runtime directory is loaded. Keep privat
 
 `vercel.json` owns deployment commands and response headers. Keep the explicit Bun build-tool pin: `packageManager` alone does not select Vercel's build-container Bun. Do not set `bunVersion`; the secret API uses the Node runtime.
 
-`public/install.sh` is copied to `/install.sh`, pinned to **0.3.6**, and downloads the public GitHub release anonymously. `public/setup.sh` becomes `/setup.sh`; it installs missing user-local Node 24.22.1 from fixed official SHA-256 pins, then runs the public installer/setup. Earlier published tags/assets stay immutable. Do not duplicate release bundles under `public/`. See [release maintenance](../docs/operations.md#publish-the-cli-release-and-installer).
+`public/install.sh` is copied to `/install.sh`, pinned to **0.3.7**, and downloads the public GitHub release anonymously. `public/setup.sh` becomes `/setup.sh`; it installs missing user-local Node 26.15.0 from fixed official SHA-256 pins, then runs the public installer/setup. Earlier published tags/assets stay immutable. Do not duplicate release bundles under `public/`. See [release maintenance](../docs/operations.md#publish-the-cli-release-and-installer).
 
 ## Separate secret API
 

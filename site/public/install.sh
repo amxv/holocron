@@ -2,7 +2,7 @@
 # Public bootstrap. The Holocron implementation is downloaded from its public GitHub release.
 set -eu
 umask 077
-holocron_version=0.3.6
+holocron_version=0.3.7
 holocron_prefix=${HOME:?HOME is required}/.local/share/holocron-cli
 holocron_bin=${HOME}/.local/bin
 holocron_attestation=false
@@ -16,7 +16,7 @@ while [ "$#" -gt 0 ]; do
     --attestation) holocron_attestation=true; shift;;
     --help)
       printf '%s\n' 'Usage: sh install.sh [--version X.Y.Z] [--prefix ABS] [--bin-dir ABS] [--attestation]' \
-        'Requires Node 24.22.1, curl, tar and mktemp. Optional --attestation additionally requires authenticated gh.' \
+        'Requires Node 26.15.0, curl, tar and mktemp. Optional --attestation additionally requires authenticated gh.' \
         'Installs only a user-local CLI. No config/state/clipboard/runtime changes. Never use sudo.'
       exit 0;;
     *) fail "Unknown option $1";;
@@ -25,7 +25,7 @@ done
 [ "$(id -u)" != 0 ] || fail 'Run as your regular OS user, without sudo.'
 case "$(uname -s)" in Darwin|Linux) ;; *) fail 'Only macOS and Linux are supported.';; esac
 for holocron_tool in node curl tar mktemp; do command -v "$holocron_tool" >/dev/null 2>&1 || fail "Install $holocron_tool first, then retry."; done
-[ "$(node --version)" = v24.22.1 ] || fail 'Activate Node 24.22.1 with your Node manager, then retry.'
+[ "$(node --version)" = v26.15.0 ] || fail 'Activate Node 26.15.0 with your Node manager, then retry.'
 node -e 'if (!/^\d+\.\d+\.\d+$/.test(process.argv[1])) process.exit(1)' "$holocron_version" || fail 'Version must be X.Y.Z.'
 holocron_node=$(node -p 'process.execPath')
 holocron_temp=$(mktemp -d "${TMPDIR:-/tmp}/holocron-install.XXXXXXXX")

@@ -9,19 +9,19 @@ Start with local service health, then transport, then authorization. Each layer 
 
 ## The installer cannot access the release
 
-Confirm `node --version` is `v24.22.1`, `curl` can reach GitHub over HTTPS, and the requested Holocron version is published. Normal installation downloads the public release anonymously and needs no GitHub account. If you explicitly use `--attestation`, verify that `gh` is installed and authenticated as required by `gh release verify-asset`.
+Confirm `node --version` is `v26.15.0`, `curl` can reach GitHub over HTTPS, and the requested Holocron version is published. Normal installation downloads the public release anonymously and needs no GitHub account. If you explicitly use `--attestation`, verify that `gh` is installed and authenticated as required by `gh release verify-asset`.
 
 ## Pairing or key requests fail
 
 For code pairing, use a fresh fifteen-minute Mac code and enter the intended receiver's eight digits in the native prompt. Wrong/expired/reused codes require a fresh session. `holocron pair --recover` handles an uncertain provisioning write with acknowledged revocation. The legacy file workflow still requires an independently confirmed Mac fingerprint within 15 minutes. See [pairing recovery](secret-operations.md#pairing-recovery).
 
-If Cmd+V or the green H icon is missing after upgrading, stop the owned run, verify `holocron --version` prints `0.3.6`, run `holocron setup --rebuild-prompt`, then restart with `holocron start`. Saved pairing is retained. See [saved Mac upgrades](secret-operations.md#upgrade-a-saved-mac-setup).
+If Cmd+V or the green H icon is missing after upgrading, stop the owned run, verify `holocron --version` prints `0.3.7`, run `holocron setup --rebuild-prompt`, then restart with `holocron start`. Saved pairing is retained. See [saved Mac upgrades](secret-operations.md#upgrade-a-saved-mac-setup).
 
 Keep the Mac awake with `holocron start` running; `secrets serve --mac-config FILE` remains available for legacy supervision. Confirm accurate clocks and relay HTTPS access. Requests expire after fifteen minutes and pairing after seven days; Ctrl+C cancels. Do not print key files/configs. Bare `status` reports setup components; `status --local-config FILE` retains companion metadata. Use `setup --recover` only for a stopped owned stale runtime socket.
 
 ## The companion is unavailable
 
-With the friendly CLI, run `holocron check-config` and `holocron status` from any directory. If configuration is unavailable, explicitly select the existing private STDIO config with `holocron link --local-config /absolute/private/local.json`. Do not run `holocron init` to replace a running setup. The executable pins its installed absolute Node path; if you remove that Node installation, reactivate Node `24.22.1` and repeat the installer. For installation failures, check network access to the public release, the published version, asset SHA-256 and conflicting/edited executable/prefix errors in [installation](operations.md#one-command-cli-installation).
+With the friendly CLI, run `holocron check-config` and `holocron status` from any directory. If configuration is unavailable, explicitly select the existing private STDIO config with `holocron link --local-config /absolute/private/local.json`. Do not run `holocron init` to replace a running setup. The executable pins its installed absolute Node path; if you remove that Node installation, reactivate Node `26.15.0` and repeat the installer. For installation failures, check network access to the public release, the published version, asset SHA-256 and conflicting/edited executable/prefix errors in [installation](operations.md#one-command-cli-installation).
 
 Restore the absolute paths recorded in [Mac installation](operations.md), then run:
 
@@ -31,7 +31,7 @@ cd "$SC_INSTALL"
 "$SC_NODE" "$SC_CLI" status --local-config "$SC_LOCAL"
 ```
 
-Check Node `24.22.1`, private config/state permissions, and whether the official tunnel client is still running with the installed `stdio --local-config` command. The tunnel launches the STDIO companion; stop and deliberately restart its dedicated runtime when needed. Keep the Mac awake. For the alternative HTTP route, use its `--config`, foreground `start` or explicitly managed login job; a login file alone does not prove current service health.
+Check Node `26.15.0`, private config/state permissions, and whether the official tunnel client is still running with the installed `stdio --local-config` command. The tunnel launches the STDIO companion; stop and deliberately restart its dedicated runtime when needed. Keep the Mac awake. For the alternative HTTP route, use its `--config`, foreground `start` or explicitly managed login job; a login file alone does not prove current service health.
 
 Do not kill an unknown/reused PID or delete the database to bypass the runtime lease. Inspect conflicts before changing them. See [startup at login](operations.md#optional-startup-at-login).
 

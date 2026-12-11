@@ -52,23 +52,23 @@ hc_verify_binary() {
   [ "$hc_meta" = "$(id -u) 700" ] && [ "$hc_marker_meta" = "$(id -u) 600" ] || fail 'Unsafe managed prerequisite.'
   [ "$(cat "$hc_target/.holocron-tool")" = "holocron-tool-v1 $hc_expected $(hc_hash "$hc_target/bin/$hc_expected")" ] || fail 'Managed prerequisite changed; inspect it before retrying.'
 }
-if ! command -v node >/dev/null 2>&1 || [ "$(node --version 2>/dev/null || true)" != v24.22.1 ]; then
+if ! command -v node >/dev/null 2>&1 || [ "$(node --version 2>/dev/null || true)" != v26.15.0 ]; then
   for hc_part in "$hc_home/.local" "$hc_home/.local/share"; do
     if [ ! -e "$hc_part" ]; then mkdir -m 700 "$hc_part"; fi
     [ -d "$hc_part" ] && [ ! -L "$hc_part" ] || fail 'Unsafe prerequisite ancestor.'
     if [ "$hc_os" = Darwin ]; then hc_meta=$(stat -f '%u %Lp' "$hc_part"); else hc_meta=$(stat -c '%u %a' "$hc_part"); fi
     case "$hc_meta" in "$(id -u) 700"|"$(id -u) 755") ;; *) fail 'Unsafe prerequisite ancestor permissions.';; esac
   done
-  hc_node_root=$hc_tools/node-24.22.1
+  hc_node_root=$hc_tools/node-26.15.0
   if [ ! -e "$hc_node_root" ]; then
     case "$hc_platform-$hc_arch" in
-      darwin-arm64) hc_digest=89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7;;
-      darwin-x64) hc_digest=d132557e7ee2b85af08b0c8c34338e65c6430f2238d01f727728ef42dc83b035;;
-      linux-arm64) hc_digest=33c37be234ba8bee041961047b19160f4d7d0f164e8e246f78bdd10feff148b3;;
-      linux-x64) hc_digest=eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c;;
+      darwin-arm64) hc_digest=6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406;;
+      darwin-x64) hc_digest=4cb7bb2d4757f21159359588d340a77df31c6055af4948e0891de910474f7f06;;
+      linux-arm64) hc_digest=7fee839b2ac4e5f1ed4cf56c2e484b317e9ca8e06b7829fa10ba465a98251e67;;
+      linux-x64) hc_digest=a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0;;
     esac
-    hc_name=node-v24.22.1-$hc_platform-$hc_arch
-    hc_fetch "https://nodejs.org/dist/v24.22.1/$hc_name.tar.gz" "$hc_temp/node.tgz"
+    hc_name=node-v26.15.0-$hc_platform-$hc_arch
+    hc_fetch "https://nodejs.org/dist/v26.15.0/$hc_name.tar.gz" "$hc_temp/node.tgz"
     [ "$(hc_hash "$hc_temp/node.tgz")" = "$hc_digest" ] || fail 'Node integrity check failed.'
     tar -xzf "$hc_temp/node.tgz" -C "$hc_temp" "$hc_name/bin/node"
     hc_publish_binary "$hc_node_root" "$hc_temp/$hc_name/bin/node" node
@@ -77,9 +77,9 @@ if ! command -v node >/dev/null 2>&1 || [ "$(node --version 2>/dev/null || true)
   hc_verify_binary "$hc_node_root" node
   PATH=$hc_node_root/bin:$PATH; export PATH
 fi
-[ "$(node --version)" = v24.22.1 ] || fail 'Managed Node is incomplete; inspect its private directory.'
+[ "$(node --version)" = v26.15.0 ] || fail 'Managed Node is incomplete; inspect its private directory.'
 hc_fetch https://holocron.ashray.xyz/install.sh "$hc_temp/install.sh"
-sh "$hc_temp/install.sh" --version 0.3.6
+sh "$hc_temp/install.sh" --version 0.3.7
 if [ "$hc_os" = Darwin ] && [ "${1:-}" != receiver ] && ! /usr/bin/xcrun --find swiftc >/dev/null 2>&1; then
   /usr/bin/xcode-select --install >/dev/null 2>&1 || true
   fail 'Complete the native Command Line Tools installation, then repeat this command.'

@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mise exec node@24.22.1 -- npm run ci:all
+mise exec node@26.15.0 -- npm run ci:all

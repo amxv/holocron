@@ -113,7 +113,7 @@ export async function loginAction(action: 'install' | 'status' | 'remove', confi
   const previous = exists ? await ownedPlist(path, environment, configPath, label) : undefined;
   if (action === 'install') {
     await loadConfig(configPath);
-    if (process.versions.node !== '24.22.1') throw new BridgeFailure('login_requires_pinned_node');
+    if (process.versions.node !== '26.15.0') throw new BridgeFailure('login_requires_pinned_node');
     await installedFile(environment.node, true); await installedFile(environment.cli, false);
     const expected = plist(environment, configPath, label);
     if (previous && previous !== expected) throw new BridgeFailure('login_conflict');

@@ -7,6 +7,12 @@ category: Reference
 
 This page highlights changes in the published Holocron CLI and its accompanying documentation. See [installation and upgrades](operations.md#upgrades-and-install-recovery) for supported upgrade paths and the [GitHub releases](https://github.com/amxv/holocron/releases) for release assets and checksums.
 
+## 0.3.7 — December 11, 2026
+
+**Moved the pinned Node.js runtime to Node 26 LTS (26.15.0).** The CLI, installer, site bootstrap, tests, Raycast integration and documentation now agree on Node 26.15.0, and the documentation website builds and runs on Node 26. The public setup flow verifies the official Node.js SHA-256 hashes for supported macOS and Linux architectures. This release does not change saved configuration, pairing data or protocol behavior.
+
+Existing 0.3.6 installations keep running on Node 24.22.1 until explicitly upgraded. To update, activate Node 26.15.0, install the new release with `--version 0.3.7`, and restart any actively running companion only when convenient. Previously published release artifacts remain unchanged.
+
 ## 0.3.6 — October 27, 2026
 
 **Updated the pinned Node.js runtime to 24.22.1.** The CLI, installer, site bootstrap, tests, Raycast integration and documentation now agree on the newer Node 24 patch. The public setup flow verifies the official Node.js SHA-256 hashes for supported macOS and Linux architectures. This release does not change saved configuration, pairing data or protocol behavior.

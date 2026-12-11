@@ -109,7 +109,7 @@ for (const path of new Set([...maintained, ...bundles])) {
 }
 
 const rootPackage = JSON.parse(await readFile(join(site, '..', 'package.json'), 'utf8'));
-assert.equal(rootPackage.engines.node, '24.22.1');
+assert.equal(rootPackage.engines.node, '26.15.0');
 assert.equal(rootPackage.packageManager, 'bun@1.4.0');
 const reference = await readFile(join(content, 'reference.md'), 'utf8');
 assert.ok(reference.includes(rootPackage.name) && reference.includes(`\`${rootPackage.version}\``), 'Package reference drifted');

@@ -7,11 +7,11 @@ category: Use Holocron
 
 Run `holocron ask` on the computer that needs the keys. Approve each request in a native Mac prompt. The command returns only a private temporary directory path containing one file per named key. The authorized program reads those files directly; values stay out of chat, model/MCP responses and clipboard snapshots.
 
-This guide targets **0.3.6** and its public GitHub release. Actual receiver/native GUI acceptance remains pending. The Mac owner follows [Mac setup](secret-operations.md).
+This guide targets **0.3.7** and its public GitHub release. Actual receiver/native GUI acceptance remains pending. The Mac owner follows [Mac setup](secret-operations.md).
 
 ## Receiving computer prerequisites
 
-Setup downloads the public `amxv/holocron` release anonymously and installs missing pinned Node in a private user directory. It reuses an available Node **24.22.1**. Bun, GitHub authentication and sudo are unnecessary. Linux must support the official Node binary and its glibc requirements; unsupported systems fail without changing system packages.
+Setup downloads the public `amxv/holocron` release anonymously and installs missing pinned Node in a private user directory. It reuses an available Node **26.15.0**. Bun, GitHub authentication and sudo are unnecessary. Linux must support the official Node binary and its glibc requirements; unsupported systems fail without changing system packages.
 
 ## Install and pair with one command
 

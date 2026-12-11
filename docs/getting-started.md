@@ -11,22 +11,22 @@ Holocron helps an agent on another computer use the context and API keys you cho
 
 Use the automated [Mac setup](secret-operations.md#mac-setup) or [single receiver command](secret-requests.md#install-and-pair-with-one-command). Setup installs missing pinned prerequisites locally, downloads the public GitHub release anonymously and saves pairing/config references. Bun is only needed for source development. Existing user directories and services are preserved.
 
-For CLI-only installation, the lower-level installer requires **Node 24.22.1**, `curl`, `tar` and `mktemp`. GitHub CLI (`gh`) is optional and used only when you explicitly request release-attestation verification.
+For CLI-only installation, the lower-level installer requires **Node 26.15.0**, `curl`, `tar` and `mktemp`. GitHub CLI (`gh`) is optional and used only when you explicitly request release-attestation verification.
 
 Download and run the installer:
 
 ```sh
 set -eu
 set +x
-node --version   # must be v24.22.1
+node --version   # must be v26.15.0
 hc_bootstrap=$(mktemp)
 curl -fsSL https://holocron.ashray.xyz/install.sh -o "$hc_bootstrap"
-sh "$hc_bootstrap" --version 0.3.6
+sh "$hc_bootstrap" --version 0.3.7
 rm "$hc_bootstrap"
-"$HOME/.local/bin/holocron" --version   # must be 0.3.6
+"$HOME/.local/bin/holocron" --version   # must be 0.3.7
 ```
 
-This guide targets 0.3.6. The installer downloads its public GitHub release, verifies the GitHub-recorded SHA-256 and installs `~/.local/bin/holocron`, pinned to your absolute Node executable. Add `~/.local/bin` to PATH, or use that full path. CLI-only installation starts no service and pairs no endpoints. [Installation reference](operations.md#one-command-cli-installation) covers custom paths, upgrades and removal.
+This guide targets 0.3.7. The installer downloads its public GitHub release, verifies the GitHub-recorded SHA-256 and installs `~/.local/bin/holocron`, pinned to your absolute Node executable. Add `~/.local/bin` to PATH, or use that full path. CLI-only installation starts no service and pairs no endpoints. [Installation reference](operations.md#one-command-cli-installation) covers custom paths, upgrades and removal.
 
 ## Choose your workflow
 

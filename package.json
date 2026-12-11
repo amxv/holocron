@@ -1,11 +1,11 @@
 {
   "name": "@amxv/holocron",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "private": true,
   "description": "Private owner-authenticated text and selected UTF-8 file sharing with literal Mac clipboard MCP writes",
   "type": "module",
   "engines": {
-    "node": "24.22.1"
+    "node": "26.15.0"
   },
   "packageManager": "bun@1.4.0",
   "bin": {
